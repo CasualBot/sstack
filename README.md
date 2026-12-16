@@ -1,5 +1,11 @@
 # sstack
 
+**A portable software-engineering workflow for AI coding agents.** Nineteen skills and one `AGENTS.md` that take an agent from a vague idea to a reviewed, shipped change and back around: frame, spec, design, build, verify, review, ship, retro, improve. Works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and any agent that reads `AGENTS.md` or skills.
+
+**Who it is for:** developers who work with AI coding agents and want the same discipline in every project and every agent: interview before building, test-first, proof against the real artifact, human-approved Conventional Commits, and no AI attribution in your history. Take it once instead of assembling a skill collection for each new agent setup.
+
+## Why one bundle
+
 sstack is one bundle of the best from four repositories (plus one code standard): the skills, the workflow, and the standards, audited once, deduplicated, and refined. Take sstack instead of taking the four, and you don't have to audit, merge, or wire them up again in each new agent setup. It is markdown the agent reads: no app, no CLI, no installer, and nothing it adds to a project beyond the `MAP.md` code map.
 
 It combines four projects, with duplicates removed and conflicts ruled on: [gstack](https://github.com/garrytan/gstack), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [mattpocock/skills](https://github.com/mattpocock/skills), and [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill), plus the [ponytail](https://github.com/DietrichGebert/ponytail) code standard. `AUDIT.md` shows what was kept, merged, and dropped; `NOTICE.md` has the credits and licenses.
@@ -22,7 +28,7 @@ resume → frame → spec → design → build → verify → review → ship �
    └─────────────────────────── next item ──────────────────────────────────────────┘
 ```
 
-Each stage ends with a short output in the reply, and the next stage builds on it. All code written follows `ponytail` at level full. Stance changes by stage: interrogate early, run autonomously in the middle, ask before anything irreversible or outward (`ETHOS.md`).
+Each stage ends with a short output in the reply, and the next stage builds on it. The loop is a graph, not a pipeline: after any stage or result the agent re-classifies and hops to the stage the feedback calls for (a failed check goes to `diagnose`, a review finding back to `build`, a design question to a prototype detour), then returns. Tiny changes and obvious bugs skip the ceremony. All code written follows `ponytail` at level full. Stance changes by stage: interrogate early, run autonomously in the middle, ask before anything irreversible or outward (`ETHOS.md`).
 
 ## Use it in your agent setup
 
