@@ -41,12 +41,12 @@ Verification state: <what is proven, what is not>
 1. Draft the handoff block (template above).
 2. Make sure everything durable is on disk: leave work uncommitted unless a human approved a commit (say where it lives), list unpushed branches, stop background processes you started.
 3. Put it in your reply. Redact secrets. No transcripts.
-4. Tell the user in two lines what the next session should do and how to start (`resume`).
+4. Tell the user in two lines what the next session should do and how to start (`pickup`).
 
 For a **background agent** or another harness, give it the handoff block and the first command, nothing else; it should start with a fresh context.
 
 ## Flow
 
 Before: unfinished work or a filling context.
-Next: `resume` in the new session.
+Next: `pickup` in the new session.
 Hop: work is actually finished -> `retro`.

@@ -2,7 +2,16 @@
 
 Newest first. Each entry names what changed and why. Changes from `improve` cite the friction they close.
 
+## 0.3.11
+
+- sstack no longer interferes with Claude Code: skill `resume` is now `pickup` (it shadowed the built-in `/resume`); `flow.mjs` does nothing unless the session sets `SSTACK=1`; the attribution rule defers to the user's and repo's instructions instead of overriding the tool default; the `Path:`, `Stage:`, `Hop:`, `Skip:` and closing `Flow:` announcement lines and the Stop hook that enforced them are removed (stages still run, silently).
+
 ## 0.3.10
+
+- `retro` saves each `skill`-scope item as a one-line memory note tagged `sstack` (never in a repo) and `improve` reads those notes at Gather, so gaps seen across sessions and repos can be counted; this closes the "nothing persists friction" gap found while answering how corrections cross sessions.
+- `flow.mjs` now reads rule 2 from `AGENTS.md` instead of carrying its own copy of the router text, so the two cannot drift; `adapters/claude-code/flow.test.mjs` tests injection, the `Flow:` check, the loop guard, and install/uninstall.
+
+- `scripts/check.mjs` replaces the by-hand lean checklist in `improve` and `CONTRIBUTING.md`: skill count, line limits, description overlap, listing in `AGENTS.md`/router/`AUDIT.md`, `## Flow` sections, links, token budget, stale references. `scripts/check.test.mjs` proves each rule fails when broken.
 
 - `adapters/claude-code/flow.mjs` (optional, `--install` / `--uninstall`): injects a short router at session start and on every message, and sends back once a reply that changed 2+ files without a `Flow:` line. Without it 16 unprompted headless sessions never opened a skill; with it, plain-English prompts produced `Path:`, real hops (verify to build, design to prototype detour and back), and real-browser proof.
 

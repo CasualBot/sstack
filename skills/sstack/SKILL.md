@@ -5,10 +5,10 @@ description: "The sstack engineering-flow router. Use at the start of any engine
 
 # sstack
 
-sstack is one **loop**. Every stage is a skill. Each stage ends with a short output in your reply, and the next stage builds on it. The loop closes: retro and improve feed what went wrong back into sstack itself, then the next item starts at frame.
+sstack is one **loop**. Every stage is a skill. Each stage ends with a short output, and the next stage builds on it. The loop closes: retro and improve feed what went wrong back into sstack itself, then the next item starts at frame.
 
 ```
-resume → frame → spec → design → build → verify → review → ship → retro → improve ─┐
+pickup → frame → spec → design → build → verify → review → ship → retro → improve ─┐
    ↑                                                                                 │
    └───────────────────────── next item ─────────────────────────────────────────────┘
 ```
@@ -17,9 +17,9 @@ Read a stage's SKILL.md before doing it. The table is orientation only. No setup
 
 ## Stages
 
-| # | Stage | Skill | Output (in your reply) | Done when |
+| # | Stage | Skill | Output | Done when |
 |---|-------|-------|------------------------|-----------|
-| 0 | Resume | `resume` | where you are, next action | You can state goal, stage, next action |
+| 0 | Pickup | `pickup` | where you are, next action | You can state goal, stage, next action |
 | 1 | Frame | `frame` | frame | Goal, non-goals, success check agreed; no open question |
 | 2 | Spec | `spec` | spec + tickets | Every ticket has acceptance checks and blockers |
 | 3 | Design | `design` | design | Data shape and test seams named |
@@ -34,7 +34,7 @@ Side skills: `diagnose` (broken or slow), `handoff` (end of session), `delegate`
 
 ## Entry points
 
-Classify the ask first, then take the shortest safe path. If you skip a stage, say so and why. Ship still wants verify evidence and a review; for a tiny change two lines each is enough.
+Classify the ask first, then take the shortest safe path. Skip a stage silently when it adds nothing. Ship still wants verify evidence and a review; for a tiny change two lines each is enough.
 
 - Unclear or large idea: 1 → 2 → 3 → 4...
 - Clear ticket or small feature: 0 → 3 (brief) → 4 → 5 → 6 → 7
@@ -48,7 +48,7 @@ Classify the ask first, then take the shortest safe path. If you skip a stage, s
 
 ## Flow is a graph
 
-The loop is not a pipeline. Each skill ends with `## Flow` (`Before`, `Next`, `Hop`). After every stage, every result, and every user message, re-classify: does the evidence or feedback call for a different stage? If yes, hop there, say so in one line ("Hop: review -> build, finding 2"), and return to where you left off once that stage's "Done when" holds. You may also go straight to any stage the work needs (a test failure mid-design goes to `diagnose`; a changed goal goes to `frame`) without finishing the ones before it.
+The loop is not a pipeline. Each skill ends with `## Flow` (`Before`, `Next`, `Hop`). After every stage, every result, and every user message, re-classify: does the evidence or feedback call for a different stage? If yes, hop there without announcing it, and return to where you left off once that stage's "Done when" holds. You may also go straight to any stage the work needs (a test failure mid-design goes to `diagnose`; a changed goal goes to `frame`) without finishing the ones before it.
 
 Detours leave the line and come back to the same point:
 
@@ -56,7 +56,7 @@ Detours leave the line and come back to the same point:
 |--------|-----------|-------------|
 | Prototype (`design`) | a design question only running code can answer | a verdict in the design block |
 | `diagnose` | a red you cannot explain, from any stage | the root cause and a regression test; resume at `build` |
-| `handoff` | context is filling or work pauses | a handoff block; the next session starts at `resume` |
+| `handoff` | context is filling or work pauses | a handoff block; the next session starts at `pickup` |
 | `frame` | the goal changed or was wrong | the new frame; re-enter at the stage it implies |
 | `spec` / `design` (back) | build or verify exposes a missing ticket or shape | the added ticket or design, then `build` |
 

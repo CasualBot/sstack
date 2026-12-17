@@ -1,9 +1,9 @@
 ---
-name: resume
+name: pickup
 description: "Stage 0. Pick up in-flight work from a pasted handoff, your agent's memory, or git: where am I, what is next. Use at session start on existing work, or on 'resume', 'where did I leave off', 'catch me up'."
 ---
 
-# Resume (stage 0)
+# Pickup (stage 0)
 
 Rebuild working context from the files, not from memory. Spend minutes, not a long exploration.
 

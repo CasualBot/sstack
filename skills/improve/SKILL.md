@@ -60,5 +60,5 @@ Done when every `skill` item is applied or rejected. Then start the next item at
 ## Flow
 
 Before: `retro` with sstack-scope friction.
-Next: the next item (`resume` or `frame`) or `handoff`.
+Next: the next item (`pickup` or `frame`) or `handoff`.
 Hop: a gap fails the audit -> reject it and return to `retro`.

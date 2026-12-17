@@ -42,7 +42,7 @@ Interview before building; spec into thin vertical tickets; test at public seams
 | sstack skill | Stage | Mostly from |
 |--------------|-------|-------------|
 | `sstack` | router | gstack root, ask-matt, poteto-mode |
-| `resume` | 0 | gstack context-restore, pstack recall, matt handoff |
+| `pickup` | 0 | gstack context-restore, pstack recall, matt handoff |
 | `frame` | 1 | matt grilling, gstack office-hours |
 | `spec` | 2 | matt to-spec/to-tickets/wayfinder |
 | `design` | 3 | pstack architect, matt domain-modeling/codebase-design |
@@ -94,7 +94,7 @@ See `skills/sstack/references/ETHOS.md`: completeness vs smallest change; ask vs
 
 ## Enforcement (honest limits)
 
-Mostly instruction: `AGENTS.md`, each skill's exit checks, and the friction and improve loop. Unprompted runs showed that is not enough on its own: across 16 headless sessions no agent opened a skill until the router was injected. The sources agree: ponytail and gstack ship session scripts, and matt and pstack require a typed command. So `adapters/claude-code/flow.mjs` (optional, installed with `--install`) injects a short router on session start and on every message, and sends back a reply that changed 2+ files without a `Flow:` line. An earlier CLI, pre-push gate, and per-repo state were removed; this one script is the only code.
+Mostly instruction: `AGENTS.md`, each skill's exit checks, and the friction and improve loop. Unprompted runs showed that is not enough on its own: across 16 headless sessions no agent opened a skill until the router was injected. The sources agree: ponytail and gstack ship session scripts, and matt and pstack require a typed command. So `adapters/claude-code/flow.mjs` (optional, installed with `--install`) injects a short router on session start and on every message. An earlier CLI, pre-push gate, and per-repo state were removed; this one script is the only code.
 
 ## Gaps and future work
 

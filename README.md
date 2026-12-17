@@ -2,7 +2,7 @@
 
 **A portable software-engineering workflow for AI coding agents.** Nineteen skills and one `AGENTS.md` that take an agent from a vague idea to a reviewed, shipped change and back around: frame, spec, design, build, verify, review, ship, retro, improve. Works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and any agent that reads `AGENTS.md` or skills.
 
-**Who it is for:** developers who work with AI coding agents and want the same discipline in every project and every agent: interview before building, test-first, proof against the real artifact, human-approved Conventional Commits, and no AI attribution in your history. Take it once instead of assembling a skill collection for each new agent setup.
+**Who it is for:** developers who work with AI coding agents and want the same discipline in every project and every agent: interview before building, test-first, proof against the real artifact, human-approved Conventional Commits, and attribution left to you. Take it once instead of assembling a skill collection for each new agent setup.
 
 ## Why one bundle
 
@@ -17,13 +17,14 @@ It combines four projects, with duplicates removed and conflicts ruled on: [gsta
 | `AGENTS.md` | The index and the eleven rules every agent follows. The one file to place in a repo or global config. |
 | `skills/` | `sstack` (router and stage table), 16 stage and side skills, and two vendored skills: `security-audit`, `ponytail`. |
 | `skills/sstack/references/` | `ETHOS.md` (rulings where the sources disagree) and `PRINCIPLES.md` (one file instead of 24). |
+| `scripts/` | `check.mjs` enforces the lean limits and skill consistency; `check.test.mjs` tests it. Run `node scripts/check.mjs` before merging a skill change. |
 | `adapters/` | Tiny pointer files for ecosystems that do not read `AGENTS.md` (Claude Code, Gemini CLI, Cursor, Copilot). |
 | `AUDIT.md`, `NOTICE.md`, `LICENSES/` | Provenance of every borrowed idea. |
 
 ## The flow
 
 ```
-resume → frame → spec → design → build → verify → review → ship → retro → improve ─┐
+pickup → frame → spec → design → build → verify → review → ship → retro → improve ─┐
    ↑                                                                                 │
    └─────────────────────────── next item ──────────────────────────────────────────┘
 ```
@@ -49,7 +50,9 @@ Automatic start (optional, recommended): without it, agents often never open a s
 node ~/sstack/adapters/claude-code/flow.mjs --install     # --uninstall removes it
 ```
 
-It edits `~/.claude/settings.json` once (a backup is kept next to it) and touches no repository. Each message then carries a short router (classify the ask, name the path, open each stage's skill, hop when feedback calls for it), and a reply that changed two or more files without a closing `Flow:` line is sent back once to add it. Typing `/sstack` still works and is never required.
+The hook stays silent unless `SSTACK=1` is in the session's environment, so also add `"env": {"SSTACK": "1"}` to `~/.claude/settings.json`.
+
+It edits `~/.claude/settings.json` once (a backup is kept next to it) and touches no repository. Each message then carries a short router (classify the ask, name the path, open each stage's skill, hop when feedback calls for it). Typing `/sstack` still works and is never required.
 
 The links make `git pull` in `~/sstack` update every session. If a skill name already exists in `~/.claude/skills/`, `ln` will say so; rename or skip that one.
 
@@ -63,13 +66,13 @@ Copy files instead of linking on Windows or in containers. To update, pull and c
 
 ## Self-improvement
 
-1. **Capture.** Any agent, any stage, mentions in one line at the end when something went wrong, was missing, or a skill misled it. It keeps working and never edits a skill mid-task.
+1. **Capture.** Any agent, any stage, mentions in one line at the end when something went wrong, was missing, or a skill misled it. It keeps working and never edits a skill mid-task. At retro, each sstack-scope item is also saved as a one-line note in the agent's own memory (tagged `sstack`, never in a repo), so a gap seen across sessions or repos can be counted.
 2. **Triage at retro.** Each line becomes `repo` (fixed in that project), `skill` (a gap in sstack that would recur in an unrelated project, with the reason), or `rejected`.
-3. **Improve.** `improve` audits first (delete, merge, edit, and only last add a skill; hard limits on skill count, length, and always-loaded size), applies a four-part generality test, makes the smallest edit in a separate git worktree, shows before/after evidence, and never pushes or edits live skills. You review and merge.
+3. **Improve.** `improve` audits first (delete, merge, edit, and only last add a skill; hard limits on skill count, length, and always-loaded size, enforced by `node scripts/check.mjs`), applies a four-part generality test, makes the smallest edit in a separate git worktree, shows before/after evidence, and never pushes or edits live skills. You review and merge.
 
 ## Enforcement, honestly
 
-Everything is instruction: `AGENTS.md`, each skill's exit checks, and the friction and improve loop. Everything runs in the agent's own context, so an agent can ignore it; a skipped stage has to be said out loud. On Claude Code the optional `flow.mjs` makes the router arrive with every message and checks for the closing `Flow:` line, the one piece of code in the bundle. If you want machine enforcement of more (for example a `commit-msg` hook that rejects AI attribution), add hooks or CI on top.
+Everything is instruction: `AGENTS.md`, each skill's exit checks, and the friction and improve loop. Everything runs in the agent's own context, so an agent can ignore it. On Claude Code the optional `flow.mjs` makes the router arrive with every message, the one piece of code in the bundle. It stays silent unless the session sets `SSTACK=1`, so it never touches sessions that did not opt in. The skill `pickup` replaces the old `resume` skill, which shadowed Claude Code's built-in `/resume`. If you want machine enforcement of more (for example a `commit-msg` hook), add hooks or CI on top.
 
 ## Lean on purpose
 
