@@ -9,7 +9,7 @@ sstack improves by iterating its own steps. This stage edits **sstack**, never t
 
 ## 1. Gather
 
-Take the `skill` items from `retro`, or whatever gaps in sstack the user brings. A gap seen in 2+ repos is the strongest signal.
+Take the `skill` items from `retro`, any memory notes tagged `sstack` (they record gaps from earlier sessions and other repos), and whatever gaps the user brings. A gap seen in 2+ repos is the strongest signal. When a gap is applied or rejected, delete its note.
 
 ## 2. Generality test (all four, or it is not a skill gap)
 
@@ -24,14 +24,8 @@ Fails: it is `repo` or `rejected`, not an sstack change.
 
 1. List `skills/*/SKILL.md` and read the descriptions. Read the two or three closest skills in full.
 2. Decide in this order and take the first that fits: **delete** (already covered, or not earning its tokens), **merge** into the closest skill, **edit** that skill, **add a new skill** only if none owns the topic. A request that is a repo-specific preference or a one-off: say so, change nothing.
-3. Check the lean limits after the change, by hand. They fail the change if broken:
-   - at most **20 skills**; raising the number needs a reason in the commit message
-   - each own skill at most **120 lines**; a description is one or two sentences
-   - no two descriptions overlap by half in meaning (merge or sharpen the boundary)
-   - the router (`skills/sstack/SKILL.md`) and `AGENTS.md` list every skill and no dead ones; `AUDIT.md` has a row for each
-   - always-loaded text (`AGENTS.md` plus every description) stays under about **2,500 tokens** (characters / 4)
-   - every relative link in a skill resolves
-   - no skill refers to anything that no longer exists (a file, command, field, or stage) or contradicts `AGENTS.md`; sweep for these after any change of design. A running session keeps the old text it loaded at start, so tell the user to restart sessions after merging
+3. Run `node scripts/check.mjs` after the change. It fails the change if any of these break: at most **20 skills** (raising it needs a reason in the commit message); each own skill at most **120 lines**; no two descriptions overlapping by half; the router and `AGENTS.md` list every skill and no dead ones, and `AUDIT.md` has a row for each; always-loaded text (`AGENTS.md` plus every description) under about **2,500 tokens**; every relative link resolves; a `## Flow` section in every skill that names only existing skills; no reference to a removed command or file.
+4. By hand, because a script cannot judge them: a description is one or two sentences, no skill contradicts `AGENTS.md`, and nothing refers to a stage or field that no longer exists. A running session keeps the text it loaded at start, so tell the user to restart sessions after merging.
 
 More skills, longer skills, and overlapping skills make the model worse. A change that shrinks sstack needs no defence; one that grows it does.
 

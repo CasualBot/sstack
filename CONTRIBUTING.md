@@ -9,11 +9,8 @@ sstack is one standard shared across environments. It changes the way it improve
 
 ## Before you merge
 
-Check by hand (the limits are in `improve`):
+Run `node scripts/check.mjs` (and `node --test scripts/check.test.mjs` if you changed it). It enforces the limits in `improve`: at most 20 skills, 120 lines each, no half-overlapping descriptions, every skill listed in `AGENTS.md`, the router, and `AUDIT.md`, a `## Flow` section in each skill, working links, always-loaded text under about 2,500 tokens, and no stale references. Then by hand:
 
-- at most 20 skills; each own skill at most 120 lines; no two descriptions that overlap by half
-- `AGENTS.md`, the router (`skills/sstack/SKILL.md`), and `AUDIT.md` list every skill and no dead ones
-- relative links in skills resolve; always-loaded text under about 2,500 tokens
 - no absolute home paths in committed files
 - vendored skills (`security-audit`, `ponytail`) stay unmodified; update by re-vendoring and updating `NOTICE.md`
 - add a line to `CHANGELOG.md`
