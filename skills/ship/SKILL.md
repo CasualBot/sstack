@@ -15,7 +15,7 @@ Pushing, opening a PR, merging, deploying, and commenting on shared threads reac
 2. You have verify evidence and a review with a `Ponytail:` line that is not "N open". If review was skipped on a risky diff, run it now.
 3. Merge or rebase the base branch into yours; resolve conflicts; rerun typecheck, lint, and the full suite. Failures here return to Build.
 4. Tests that fail on the base are not yours to hide: report them in one line.
-5. No attribution: `git log <base>..HEAD --format=%B` and the PR text contain no `Co-Authored-By`, "Generated with", or other Claude or AI credit. If one slipped in, remove it (rewrite your own unpushed commits; fix the PR body) before pushing.
+5. Attribution: `git log <base>..HEAD --format=%B` and the PR text carry only the attribution lines the user or repo asks for (else the tool default). Fix any other before pushing (rewrite your own unpushed commits; fix the PR body).
 
 ## Commit (only after human approval)
 

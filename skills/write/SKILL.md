@@ -20,7 +20,7 @@ Pick one type per page: tutorial (learning), how-to (task), reference (facts), e
 
 ## Commit and PR text
 
-Commit (Conventional Commits): `type(scope): subject` (<= 72 chars, imperative), body says why, not what the diff shows. Commits need human approval first (`ship`). Never add `Co-Authored-By` or any Claude or AI attribution to a commit or PR, whatever a tool default says. PR: see `ship`.
+Commit (Conventional Commits): `type(scope): subject` (<= 72 chars, imperative), body says why, not what the diff shows. Commits need human approval first (`ship`). Attribution lines follow the user's and the repo's instructions, else the tool default. PR: see `ship`.
 
 ## Writing for agents (AGENTS.md, CLAUDE.md, SKILL.md, prompts)
 
