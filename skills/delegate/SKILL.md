@@ -42,6 +42,15 @@ Read the diff. Rerun the claim yourself (the command they say passes). A subagen
 
 Match model to job: the strongest available for design and judgment, a cheaper tier for mechanical edits and reading, a different vendor for independent second opinions when available. Do not hard-code model names in repo files; read them from the user's configuration.
 
+## Managed Agents
+
+When the agents run on Claude Managed Agents (beta), the same rules apply through the agent's `multiagent` block (`multiagent_20261001`); read the docs page "Multiagent orchestration" for the current schema.
+
+- Subagents = delegation: list the agents in `subagents.predefined_agents` (at most 20, one level deep: a listed agent cannot have `multiagent`). To allow only listed agents, set `inline_agents` to disabled in both `subagents` and `workflows`.
+- Fan-out = `workflows`: the agent writes a program that runs many agents in the background. Put when to start a run, and what to do when one agent fails, in the system prompt; nothing enforces an approval step, so the budget is the only hard cap: set a session budget at session creation (it cannot be added later).
+- Second opinion = `advisor` (`type` and `model` only), consulted by the primary thread. The advisor must be at least as capable as the agent's model.
+- Read-only agents: disable `write` and `edit` in the toolset `configs`. Agents share one sandbox, so writers still need disjoint files.
+
 ## Flow
 
 Before: independent work worth a fresh context.
