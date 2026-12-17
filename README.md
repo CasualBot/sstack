@@ -50,7 +50,7 @@ Automatic start (optional, recommended): without it, agents often never open a s
 node ~/sstack/adapters/claude-code/flow.mjs --install     # --uninstall removes it
 ```
 
-The hook stays silent unless `SSTACK=1` is in the session's environment, so also add `"env": {"SSTACK": "1"}` to `~/.claude/settings.json`.
+Recommended: add `"env": {"SSTACK": "1"}` to `~/.claude/settings.json` to turn the hook on. Without it the hook stays silent; the skills and `AGENTS.md` work either way.
 
 It edits `~/.claude/settings.json` once (a backup is kept next to it) and touches no repository. Each message then carries a short router (classify the ask, name the path, open each stage's skill, hop when feedback calls for it). Typing `/sstack` still works and is never required.
 
