@@ -2,6 +2,10 @@
 
 Newest first. Each entry names what changed and why. Changes from `improve` cite the friction they close.
 
+## Unreleased
+
+- `extras/` holds optional skills outside the flow (`agent-cleanup`, `delivery-report`); `check.mjs` does not count them.
+
 ## 0.3.11
 
 - sstack no longer interferes with Claude Code: skill `resume` is now `pickup` (it shadowed the built-in `/resume`); `flow.mjs` does nothing unless the session sets `SSTACK=1`; the attribution rule defers to the user's and repo's instructions instead of overriding the tool default; the `Path:`, `Stage:`, `Hop:`, `Skip:` and closing `Flow:` announcement lines and the Stop hook that enforced them are removed (stages still run, silently).

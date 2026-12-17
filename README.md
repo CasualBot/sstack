@@ -54,6 +54,8 @@ Recommended: add `"env": {"SSTACK": "1"}` to `~/.claude/settings.json` to turn t
 
 It edits `~/.claude/settings.json` once (a backup is kept next to it) and touches no repository. Each message then carries a short router (classify the ask, name the path, open each stage's skill, hop when feedback calls for it). Typing `/sstack` still works and is never required.
 
+Optional personal extras live in `extras/` (not part of the flow, not checked against the skill limits). Link them the same way: `for d in ~/sstack/extras/*/; do ln -s "$d" ~/.claude/skills/$(basename "$d"); done`.
+
 The links make `git pull` in `~/sstack` update every session. If a skill name already exists in `~/.claude/skills/`, `ln` will say so; rename or skip that one.
 
 **Codex, OpenCode, Copilot, Cursor, Gemini, others**
